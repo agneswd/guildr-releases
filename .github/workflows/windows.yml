@@ -55,7 +55,7 @@ jobs:
             dotnet tool install --tool-path tools vpk --version 1.3.39-g8d2844f
             mkdir pub
             cp source/app/target/release/guildr-app.exe source/target/release/{guildr-box,guildr-fwd,guildr-mcp-bridge}.exe pub/
-            tools/vpk.exe pack --packId guildr --packVersion "$VERSION" --packTitle Tirilo --packDir pub --mainExe guildr-app.exe --channel win -o out
+            tools/vpk.exe pack --packId guildr --packVersion "$VERSION" --packTitle Tirilo --icon source/app/assets/logo/tirilo.ico --packDir pub --mainExe guildr-app.exe --channel win -o out
             7z x -oportable out/*Portable.zip
             export GUILDR_REPORT=2
             /usr/bin/timeout 120 out/*Setup.exe --silent --installto "$(cygpath -w "$PWD/installed")" -- --demo
