@@ -36,7 +36,7 @@ jobs:
           echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > hosts
           export GIT_SSH_COMMAND="/usr/bin/ssh -F /dev/null -i '$key' -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$PWD/hosts'"
           git init -q source
-          git -C source fetch --quiet --depth=1 git@github.com:agneswd/guildr.git "$REVISION" > build.log 2>&1
+          git -C source fetch --quiet --depth=1 git@github.com:agneswd/tirilo.git "$REVISION" > build.log 2>&1
           git -C source checkout -q --detach FETCH_HEAD >> build.log 2>&1
           test "$(git -C source rev-parse HEAD)" = "$REVISION"
       - name: Build client and helpers
